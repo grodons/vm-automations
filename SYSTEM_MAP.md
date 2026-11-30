@@ -56,7 +56,7 @@ Jeff is copied on every Chrissan email (VA_CC_JEFF in VM_Alerts.gs).
 | Loblaws vendor / Loblaws > Statements | 1Cp_VC81qtwRAFg6nhmmLW8Fd-kx7YcUM / 17QRqmCB9YeGhcEEv0UIwvB6qPe71lZEs |
 | VM Sales Invoices (daily GL Financial PDFs by year) | 1b9AQ2CVszdUXEmOmDO2BcK6bpkdVoFej |
 | VM Employees > Payroll > 2026 > 7Shifts | 1waZC0dx69Y8zsXyQBAUjgxlrznzqEtFN |
-| Operations > 01 Daily Counts & Logs > Tobacco Counts (print PDF 1aNHjnSggOuX48WwLrEn32hV4-NhoRwAy) | 1AGfIbrTz7Tqg8t_F0ODc_2WwtR50JYX4 |
+| Operations > 01 Daily Counts & Logs > Tobacco Counts (print PDF 1wCyX0ZMWXXSfeqlja9Viq74skaHQ921T) | 1AGfIbrTz7Tqg8t_F0ODc_2WwtR50JYX4 |
 | Tobacco Counts > 2026 / 2027 (filed count sheets) | 15sO4o5viC6k65V_2HFJv-kutwljJR1eZ / 1v7X0FSpnZYPiq1_0w7cjo-VaeEZ3Yl9O |
 | Tobacco Counts > L-BOSS Tobacco Sales (Chrissan's weekly sub-dept 15 export) | 16Ar1slPCH1jhJkmWumnj3WLqNLQ2WuXM |
 

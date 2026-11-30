@@ -12,7 +12,7 @@ Rules for the Claude scheduled task **"VM Tobacco Count Review"**, which runs da
 | Filed count sheets 2026 / 2027 | 15sO4o5viC6k65V_2HFJv-kutwljJR1eZ / 1v7X0FSpnZYPiq1_0w7cjo-VaeEZ3Yl9O |
 | L-BOSS Tobacco Sales (Chrissan's weekly export) | 16Ar1slPCH1jhJkmWumnj3WLqNLQ2WuXM |
 | VM Tobacco Count Log (sheet) | 1o2Qv8yl7dHdN2NNJlQjGwEJlqlFADKQs1u8BJViyGcU |
-| Printable sheet (PDF) | 1aNHjnSggOuX48WwLrEn32hV4-NhoRwAy |
+| Printable sheet (PDF) | 1wCyX0ZMWXXSfeqlja9Viq74skaHQ921T |
 | Tobacco invoices: 1Purchase Invoices VM > RBH / Imperial / JTI Macdonald / Core-Mark | 1wmV7HBprfJ2NLipxQ9tkIqNqQF5PVn4I / 1FqZS1H5Lpjg7yMqAPGo9P_3ewhCu5xXu / 1OuVCrv4zszfYv3VgvcOIqpyq8rA6GKBh / 1eeem1ah6rVuGWGwKilbiTXhTONCVFOBk |
 
 The VM AP Invoice Processing task files scanned count sheets as "YYMM DD Tobacco Count.pdf" (YYMM DD = the Monday the week starts), with " p2", " p3" added when a week has more than one file.
@@ -80,3 +80,4 @@ One to three lines: weeks processed; items with missing packs and total packs mi
 ## 7. Change log
 
 - 2026-11-27: Created (Jeff request). Weekly count sheet with OPEN and CLOSE counts, binder in the drawer under the OLG terminal, scanned every Monday. Min/Par set from Dec 2025 - Mar 2026 sales.
+- 2026-11-30: Added 6 items at Chrissan's request: Sail Highland Singles (4102), Sail Plantation Singles (4119), Zig Zag White Cones KS 3 (0060), Zig Zag Blue / White / Silver Rolling Paper 100CT (0020 / 0010 / 0040). Min 2 / Par 4 (default, no history) until Chrissan or Jeff sets them. Zig Zag 0020 and 0040 share last-4 digits with Du Maurier Smooth KS 20 and Players Smooth KS 20, so always match on name as well. Printable sheet reprinted (new PDF ID; old one in 99 Archive).

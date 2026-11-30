@@ -1,5 +1,7 @@
 """Build the VM tobacco item list (Min/Par from last winter's sales) and the printable weekly count sheet PDF.
 Usage: python3 -I tobacco_count_sheet.py <plu.csv> <sales_long.csv> <out_dir>
+   or: python3 -I tobacco_count_sheet.py --items <items.csv> <out_dir>
+       (reprint from the live Items tab, exported as CSV; keeps the Min/Par Chrissan/Jeff set; Active = N rows are left off)
 Min = staff 'running low' flag (~3 days of peak winter sales, at least 2).
 Par = order-up-to level for a weekly order (~1.5 weeks of peak winter sales, at least 4)."""
 import csv, collections, math, json, sys, re
@@ -16,9 +18,11 @@ pdfmetrics.registerFont(TTFont('VM-Book', GF + 'Poppins-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('VM-Med', GF + 'Poppins-Medium.ttf'))
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'brand', 'VM_horizontal-lockup-black-crop.png')
 
-plu_csv, sales_csv, out = sys.argv[1:4]
-MAKERS = [('RBH', '0000619'), ('IMPERIAL', '0000593'), ('JTI', '0000601')]
-SAIL = '000619000740'   # Sail singles (RBH)
+FROM_ITEMS = sys.argv[1] == '--items'
+if FROM_ITEMS: items_csv, out = sys.argv[2:4]
+else: plu_csv, sales_csv, out = sys.argv[1:4]
+MAKERS = [('RBH', '0000619'), ('IMPERIAL', '0000593'), ('IMPERIAL', '0000086600'), ('JTI', '0000601')]  # 0000086600 = Zig Zag papers/cones (Imperial)
+SAIL = '00061900074'   # Sail singles (RBH) - was '...740', which missed Highland (4102) and Plantation (4119)
 FIX = {  # tidy truncated L-BOSS names
  '00005930000027':'DU MAURIER SMOOTH RG 20','00005930000029':'DU MAURIER MELLOW RG 20','00005930000030':'DU MAURIER DISTINCT RG 20',
  '00005930000031':'DU MAURIER SIGNATURE RG 20','00005930000070':'DU MAURIER DISTINCT RG 25','00005930000281':'DU MAURIER SIGNATURE KS 20',
@@ -31,11 +35,11 @@ FIX = {  # tidy truncated L-BOSS names
  '00006190049918':'VEEV NOW BLUE MINT 18ML',
 }
 sales = collections.defaultdict(lambda: collections.Counter())
-for r in csv.DictReader(open(sales_csv)):
+for r in ([] if FROM_ITEMS else csv.DictReader(open(sales_csv))):
     sales[r['plu']][r['mon']] += float(r['qty'])
 days = {'2512': 31, '2601': 31, '2602': 28, '2603': 31}
 items = []
-for x in csv.reader(open(plu_csv, encoding='utf-8-sig')):
+for x in ([] if FROM_ITEMS else csv.reader(open(plu_csv, encoding='utf-8-sig'))):
     if len(x) < 4 or x[3] != '15': continue
     p = x[0]; maker = None
     for m, pre in MAKERS:
@@ -49,6 +53,11 @@ for x in csv.reader(open(plu_csv, encoding='utf-8-sig')):
     else:
         peak = avg = 0; mn, par, hist = 2, 4, 'no history - default'
     items.append(dict(maker=maker, plu=p, upc4=p[-4:], item=name, min=mn, par=par, avg_wk=round(avg, 1), peak_wk=round(peak, 1), basis=hist))
+if FROM_ITEMS:
+    for r in csv.DictReader(open(items_csv, encoding='utf-8-sig')):
+        if r['Active (Y/N)'].strip().upper() != 'Y': continue
+        items.append(dict(maker=r['Maker'].strip().upper(), plu=r['PLU #'].strip(), upc4=r['UPC (last 4)'].strip().zfill(4), item=r['Item'].strip(),
+                          min=r['Min (flag low)'].strip(), par=r['Par (order up to)'].strip(), avg_wk=r['Avg/week last winter'], peak_wk=r['Peak week last winter'], basis=r['Basis']))
 order = {'RBH': 0, 'IMPERIAL': 1, 'JTI': 2}
 items.sort(key=lambda d: (order[d['maker']], d['item'], d['plu']))
 json.dump(items, open(out + '/tobacco_items.json', 'w'), indent=1)
